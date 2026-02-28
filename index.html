@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEHA</title>
+    <link rel="stylesheet" href="src/output.css">
+    <link rel="shortcut icon" href="Quiz_icon.png" type="image/x-icon">
+    <script src="https://kit.fontawesome.com/dcc44cfca2.js" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Changa+One:ital@0;1&display=swap');
+</style>
+</head>
+<body class="font-['Bricolage_Grotesque']">
+    <!-- Entry Level -->
+    <div class="w-screen h-screen flex flex-col gap-12 bg-white items-center justify-center" id="entry_overlay">
+<div class="flex gap-2.5 items-center"><i class="fa-brands fa-napster max-sm:text-3xl text-5xl"></i><P class="font-['Changa_One'] text-7xl max-sm:text-5xl">CEHA Quiz</P></div>
+<button class="px-7 py-2.5 text-[26px] rounded-2xl bg-[#212529] text-[#E9ECEF] border border-[#bbc3ca] hover:bg-[#282d32] cursor-pointer" id="start_now">Start Now</button>
+    </div>
+
+    <!-- Landing page -->
+    <div class="hidden absolute" id="second_half">
+<div class="mx-auto mt-6 flex flex-col justify-center items-center gap-3.5">
+    <div class="h-25 w-25 max-sm:h-15 max-sm:w-15 flex justify-center items-center rounded-[10px] bg-[#212529]">
+    <i class="fa-brands fa-napster text-5xl max-sm:text-3xl text-[#f8f9fa]"></i>
+</div>
+<P class="font-['Changa_One'] text-7xl max-sm:text-5xl">CEHA Quiz</P>
+<p class="sm:text-[20px] px-10 lg:px-95 text-center leading-[1.3]">Test your knowledge about <span class="font-['Changa_One']">CEHA</span>. There are 50 carefully crafted questions for you to answer.</p>
+</div>
+<div class="mt-15 flex sm:gap-4 gap-3 items-center justify-center">
+<div class="rounded-[10px] w-26 sm:w-50 h-30 flex justify-center items-center flex-col gap-2 bg-white border-[0.5px] border-[#E9ECEF] shadow-lg">
+    <p class="text-3xl text-[#6C757D]">50</p>
+    <p class="text-[14px] text-[#212529]">Questions</p>
+</div>
+<div class="rounded-[10px] w-26 sm:w-50 h-30 flex justify-center items-center flex-col gap-2 bg-white border-[0.5px] border-[#E9ECEF] shadow-lg">
+    <p class="text-3xl text-[#6C757D]">5</p>
+    <p class="text-[14px] text-[#212529]">Categories</p>
+</div>
+<div class="rounded-[10px] w-26 sm:w-50 h-30 flex justify-center items-center flex-col gap-2 bg-white border-[0.5px] border-[#E9ECEF] shadow-lg">
+    <p class="text-3xl text-[#6C757D]">10</p>
+    <p class="text-[14px] text-[#212529]">Minutes</p>
+</div>
+</div>
+<div class="mt-15 max-sm:w-84 w-155 py-8 max-sm:px-16.5 border-[#E9ECEF] shadow-md rounded-[10px] border mx-auto flex flex-col sm:items-center gap-6">
+<div class="flex max-sm:flex-col gap-6 sm:items-center">
+<div class="flex gap-1.5 items-center">
+<div class="h-7.5 w-7.5 bg-blue-100 rounded-[50%] flex items-center justify-center">
+<i class="fa-solid fa-check text-[10px] text-blue-400"></i>
+</div>
+<p class="text-[18px]">Instant Feedback</p>
+</div>
+<div class="flex gap-1.5 items-center">
+<div class="h-7.5 w-7.5 bg-red-100 rounded-[50%] flex items-center justify-center">
+<i class="fa-solid fa-check text-[10px] text-red-400"></i>
+</div>
+<p class="text-[18px]">Difficulty Levels</p>
+</div>
+</div>
+<div class="flex max-sm:flex-col gap-6 sm:items-center">
+<div class="flex gap-1.5 items-center">
+<div class="h-7.5 w-7.5 bg-purple-100 rounded-[50%] flex items-center justify-center">
+<i class="fa-solid fa-check text-[10px] text-purple-400"></i>
+</div>
+<p class="text-[18px]">Real-time Scoring</p>
+</div>
+<div class="flex gap-1.5 items-center">
+<div class="h-7.5 w-7.5 bg-orange-100 rounded-[50%] flex items-center justify-center">
+<i class="fa-solid fa-check text-[10px] text-orange-400"></i>
+</div>
+<p class="text-[18px]">Detailed Results</p>
+</div>
+</div>
+</div>
+<button class="mt-5 rounded-[10px] max-sm:w-84 w-155 py-4 flex justify-center items-center bg-[#212529] text-[#E9ECEF] text-[24px] max-sm:text-[18px] border border-[#bbc3ca] hover:bg-[#282d32] cursor-pointer mx-auto" id="start_quiz">Start Quiz Now</button>
+<p class="text-[14px] text-[#495057] text-center mt-5">No sign-up required  •  Takes <b>~10</b> minutes</p>
+<div class="mt-8 h-[0.5px] max-sm:w-84 w-155 bg-[#DEE2E6] mx-auto"></div>
+<p class="text-[14px] text-[#495057] text-center my-5">Challenge yourself - How well do you know <span class="font-['Changa_One']">CEHA</span>??</p>
+    </div>
+
+    <!-- Start Quiz Pop-up -->
+<div class="h-screen w-screen backdrop-blur-3xl relative z-40 flex justify-center items-center hidden" id="instructions_popup">
+<div class="w-[75%] min-[710px]:h-80 max-[710px]:gap-4.5 bg-white rounded-[10px] border border-[#E9ECEF] shadow-lg flex flex-col py-3 justify-between">
+<p class="text-center text-[20px] text-[#212529]">Some Rules</p>
+<div class="h-[0.5px] w-full bg-[#DEE2E6]"></div>
+<ol class=" space-y-3 px-15 text-[#343A40]">
+    <li>1. You will only have <span class="font-medium text-[#212529]">10 minutes</span> to complete the quiz.</li>
+    <li>2. Once you select your answer, you can't reselect.</li>
+    <li>3. You can't select any option once time goes off.</li>
+    <li>4. You can't exit from the Quiz while you're playing.</li>
+    <li>5. You'll get points on the basis of your correct answers.</li>
+</ol>
+<div class="h-[0.5px] w-full bg-[#DEE2E6]"></div>
+<div class="flex gap-2 justify-end pr-7">
+    <p class="h-10 w-25 rounded-[10px] border border-[#343A40] text-[#343A40] hover:bg-[#343a401b] hover:text-[#5d646a] flex justify-center items-center cursor-pointer" id="exit_quiz">Exit Quiz</p>
+    <p class="h-10 w-25 rounded-[10px] bg-[#343A40] text-[#F8F9FA] flex justify-center items-center hover:bg-[#1f2226] hover:text-white cursor-pointer" id="continue">Continue</p>
+</div>
+</div>
+</div>
+
+<!-- Quiz itself -->
+<!-- Quiz itself -->
+<div class="h-screen w-screen backdrop-blur-3xl relative z-50 flex justify-center items-center hidden" id="quiz_page">
+    
+    <div class="w-[80%] max-w-185 bg-white rounded-[10px] border border-[#E9ECEF] shadow-lg py-9 px-6 space-y-4">
+        
+        <!-- Header -->
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-1.5">
+                <i class="fa-brands fa-napster max-md:text-3xl text-2xl"></i>
+                <p class="font-['Changa_One'] max-md:hidden text-3xl">CEHA Quiz</p>
+            </div>
+            <p id="timer" class="text-2xl font-medium px-3 py-2 rounded-[5px] border border-[#343A40] bg-[#343a400e] text-[#343A40]">
+                10:00
+            </p>
+        </div>
+
+        <div class="h-[0.5px] w-full bg-[#DEE2E6]"></div>
+
+        <!-- Questions -->
+        <div id="quiz_questions"></div>
+
+        <!-- Divider -->
+        <div class="h-[0.5px] w-full bg-[#DEE2E6]"></div>
+
+        <!-- Footer -->
+        <div id="quiz_footer" class="flex justify-between items-center"></div>
+
+    </div>
+
+</div>
+   
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
